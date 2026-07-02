@@ -1,0 +1,7 @@
+{
+  "name": "hanzi-tech",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
