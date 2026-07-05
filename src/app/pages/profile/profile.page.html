@@ -1,0 +1,363 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Mi perfil
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="profile-container">
+
+    @if (isLoading) {
+      <div class="loading-container">
+        <ion-spinner
+          name="crescent"
+        ></ion-spinner>
+
+        <p>
+          Cargando perfil...
+        </p>
+      </div>
+    } @else if (profile) {
+      <section class="profile-hero">
+        <div class="avatar-wrapper">
+          <img
+            [src]="avatarUrl"
+            [alt]="
+              'Avatar de ' +
+              profile.name
+            "
+          >
+
+          <button
+            type="button"
+            aria-label="Cambiar avatar"
+            (click)="changeAvatar()"
+          >
+            <ion-icon
+              name="camera-outline"
+            ></ion-icon>
+          </button>
+        </div>
+
+        <div class="hero-information">
+          <span class="chinese-label">
+            学生 · Nivel
+            {{ levelInfo.level }}
+          </span>
+
+          <h1>
+            {{ profile.name }}
+          </h1>
+
+          <p>
+            {{ profile.email }}
+          </p>
+
+          <div class="hero-badges">
+            <span>
+              <ion-icon
+                name="ribbon-outline"
+              ></ion-icon>
+
+              {{ unlockedBadges }}
+              / {{ totalBadges }}
+              insignias
+            </span>
+
+            <span>
+              <ion-icon
+                name="star-outline"
+              ></ion-icon>
+
+              {{ profile.progress.xp }}
+              XP
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <ion-card class="level-card">
+        <ion-card-content>
+          <div class="card-heading">
+            <div>
+              <span>
+                Progreso del nivel
+              </span>
+
+              <h2>
+                Nivel
+                {{ levelInfo.level }}
+              </h2>
+            </div>
+
+            <strong>
+              {{
+                levelInfo.earnedInLevel
+              }}
+              /
+              {{
+                levelInfo.requiredForNextLevel
+              }}
+              XP
+            </strong>
+          </div>
+
+          <ion-progress-bar
+            [value]="levelInfo.progress"
+          ></ion-progress-bar>
+
+          <p>
+            Te faltan
+            {{
+              levelInfo.requiredForNextLevel -
+              levelInfo.earnedInLevel
+            }}
+            XP para alcanzar el nivel
+            {{ levelInfo.level + 1 }}.
+          </p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="badges-summary-card">
+        <ion-card-content>
+          <div class="badges-summary">
+            <div class="summary-icon">
+              <ion-icon
+                name="ribbon-outline"
+              ></ion-icon>
+            </div>
+
+            <div>
+              <span>
+                Colección personal
+              </span>
+
+              <h2>
+                {{ unlockedBadges }}
+                de {{ totalBadges }}
+                insignias
+              </h2>
+
+              <p>
+                Revisa los logros
+                desbloqueados y sus retos.
+              </p>
+            </div>
+          </div>
+
+          <ion-button
+            expand="block"
+            fill="outline"
+            (click)="openBadges()"
+          >
+            <ion-icon
+              slot="start"
+              name="ribbon-outline"
+            ></ion-icon>
+
+            Ver mis insignias
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="progress-card">
+        <ion-card-content>
+          <div class="card-heading">
+            <div>
+              <span>
+                Objetivo diario
+              </span>
+
+              <h2>
+                {{
+                  profile.progress.dailyXp
+                }}
+                de
+                {{
+                  profile.progress.dailyGoal
+                }}
+                XP
+              </h2>
+            </div>
+
+            <strong>
+              {{ dailyPercentage }}%
+            </strong>
+          </div>
+
+          <ion-progress-bar
+            [value]="dailyProgress"
+          ></ion-progress-bar>
+        </ion-card-content>
+      </ion-card>
+
+      <section class="statistics-grid">
+        <article>
+          <ion-icon
+            name="star-outline"
+          ></ion-icon>
+
+          <strong>
+            {{ profile.progress.xp }}
+          </strong>
+
+          <span>
+            XP total
+          </span>
+        </article>
+
+        <article>
+          <ion-icon
+            name="flame-outline"
+          ></ion-icon>
+
+          <strong>
+            {{ profile.progress.streak }}
+          </strong>
+
+          <span>
+            Días de racha
+          </span>
+        </article>
+
+        <article>
+          <ion-icon
+            name="school-outline"
+          ></ion-icon>
+
+          <strong>
+            {{
+              profile.progress
+                .completedLessons
+            }}
+          </strong>
+
+          <span>
+            Lecciones
+          </span>
+        </article>
+
+        <article>
+          <ion-icon
+            name="checkmark-circle-outline"
+          ></ion-icon>
+
+          <strong>
+            {{
+              profile.progress.accuracy
+            }}%
+          </strong>
+
+          <span>
+            Precisión
+          </span>
+        </article>
+      </section>
+
+      <ion-card class="information-card">
+        <ion-card-content>
+          <div class="information-heading">
+            <h2>
+              Información de la cuenta
+            </h2>
+
+            <ion-button
+              size="small"
+              fill="outline"
+              (click)="changeAvatar()"
+            >
+              <ion-icon
+                slot="start"
+                name="camera-outline"
+              ></ion-icon>
+
+              Cambiar avatar
+            </ion-button>
+          </div>
+
+          <ion-list lines="none">
+            <ion-item>
+              <ion-icon
+                slot="start"
+                name="mail-outline"
+              ></ion-icon>
+
+              <ion-label>
+                <small>
+                  Correo
+                </small>
+
+                <p>
+                  {{ profile.email }}
+                </p>
+              </ion-label>
+            </ion-item>
+
+            <ion-item>
+              <ion-icon
+                slot="start"
+                name="shield-checkmark-outline"
+              ></ion-icon>
+
+              <ion-label>
+                <small>
+                  Método de acceso
+                </small>
+
+                <p>
+                  {{
+                    profile.provider ===
+                    'google'
+                      ? 'Google'
+                      : 'Correo y contraseña'
+                  }}
+                </p>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+
+      @if (errorMessage) {
+        <p class="error-message">
+          {{ errorMessage }}
+        </p>
+      }
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="danger"
+        class="logout-button"
+        [disabled]="isLoggingOut"
+        (click)="logout()"
+      >
+        @if (isLoggingOut) {
+          <ion-spinner
+            name="crescent"
+          ></ion-spinner>
+        } @else {
+          <ion-icon
+            slot="start"
+            name="log-out-outline"
+          ></ion-icon>
+
+          Cerrar sesión
+        }
+      </ion-button>
+    } @else {
+      <div class="loading-container">
+        <ion-icon
+          name="person-circle-outline"
+        ></ion-icon>
+
+        <p>
+          No fue posible cargar tu perfil.
+        </p>
+      </div>
+    }
+
+  </main>
+</ion-content>

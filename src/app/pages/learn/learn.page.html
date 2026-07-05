@@ -1,0 +1,242 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Ruta de aprendizaje
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <main class="learn-container">
+
+    @if (isLoading) {
+
+      <section class="state-container">
+        <ion-spinner
+          name="crescent"
+        ></ion-spinner>
+
+        <p>
+          Cargando cursos y progreso...
+        </p>
+      </section>
+
+    } @else if (errorMessage) {
+
+      <section class="state-container error">
+        <ion-icon
+          name="information-circle-outline"
+        ></ion-icon>
+
+        <h2>
+          No pudimos mostrar el contenido
+        </h2>
+
+        <p>
+          {{ errorMessage }}
+        </p>
+      </section>
+
+    } @else {
+
+      @for (
+        course of courses;
+        track course.id
+      ) {
+
+        <section class="course-section">
+
+          <header class="course-banner">
+
+            <div class="course-icon">
+              <ion-icon
+                [name]="course.icon"
+              ></ion-icon>
+            </div>
+
+            <div class="course-information">
+
+              <span>
+                {{ course.level }}
+              </span>
+
+              <h1>
+                {{ course.chineseTitle }}
+              </h1>
+
+              <h2>
+                {{ course.title }}
+              </h2>
+
+              <p>
+                {{ course.description }}
+              </p>
+
+            </div>
+
+            <div class="course-summary">
+              <strong>
+                {{
+                  getCompletedCount(
+                    course
+                  )
+                }}
+                /
+                {{ course.totalLessons }}
+              </strong>
+
+              <span>
+                Lecciones
+              </span>
+            </div>
+
+          </header>
+
+          <div class="course-progress">
+
+            <div>
+              <span>
+                Progreso del curso
+              </span>
+
+              <strong>
+                {{
+                  getCoursePercentage(
+                    course
+                  )
+                }}%
+              </strong>
+            </div>
+
+            <ion-progress-bar
+              [value]="
+                getCourseProgress(
+                  course
+                )
+              "
+            ></ion-progress-bar>
+
+          </div>
+
+          @for (
+            unit of course.units;
+            track unit.id
+          ) {
+
+            <section class="unit-section">
+
+              <div class="unit-heading">
+
+                <div class="unit-order">
+                  {{ unit.order }}
+                </div>
+
+                <div>
+                  <span>
+                    Unidad {{ unit.order }}
+                  </span>
+
+                  <h2>
+                    {{ unit.chineseTitle }}
+                    ·
+                    {{ unit.title }}
+                  </h2>
+
+                  <p>
+                    {{ unit.description }}
+                  </p>
+                </div>
+
+              </div>
+
+              <div class="lesson-list">
+
+                @for (
+                  lesson of unit.lessons;
+                  track lesson.id
+                ) {
+                  <app-lesson-card
+                    [lesson]="lesson"
+                    [locked]="
+                      isLessonLocked(
+                        course,
+                        lesson
+                      )
+                    "
+                    [completed]="
+                      isCompleted(
+                        course.id,
+                        lesson.id
+                      )
+                    "
+                    [bestScore]="
+                      getBestScore(
+                        course.id,
+                        lesson.id
+                      )
+                    "
+                    (lessonSelected)="
+                      openLesson(
+                        course.id,
+                        $event
+                      )
+                    "
+                  ></app-lesson-card>
+                }
+
+              </div>
+
+            </section>
+
+          }
+
+          @if (
+            getCoursePercentage(
+              course
+            ) === 100
+          ) {
+
+            <section class="course-completed">
+
+              <div class="completed-icon">
+                <ion-icon
+                  name="trophy-outline"
+                ></ion-icon>
+              </div>
+
+              <div>
+                <span>
+                  Curso finalizado
+                </span>
+
+                <h2>
+                  课程完成！
+                </h2>
+
+                <h3>
+                  ¡Completaste la ruta
+                  de chino informático!
+                </h3>
+
+                <p>
+                  Puedes repetir cualquier
+                  lección para mejorar tu
+                  puntuación y practicar
+                  pronunciación.
+                </p>
+              </div>
+
+            </section>
+
+          }
+
+        </section>
+
+      }
+
+    }
+
+  </main>
+
+</ion-content>

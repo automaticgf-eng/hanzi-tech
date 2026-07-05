@@ -1,0 +1,164 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Mis insignias
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="badges-container">
+
+    @if (isLoading) {
+      <section class="state-container">
+        <ion-spinner
+          name="crescent"
+        ></ion-spinner>
+
+        <p>
+          Revisando tus logros...
+        </p>
+      </section>
+    } @else if (errorMessage) {
+      <section class="state-container">
+        <ion-icon
+          name="information-circle-outline"
+        ></ion-icon>
+
+        <h2>
+          No se pudieron cargar
+        </h2>
+
+        <p>
+          {{ errorMessage }}
+        </p>
+      </section>
+    } @else {
+      <section class="badges-hero">
+        <div>
+          <span>
+            Tus logros personales
+          </span>
+
+          <h1>
+            学习成就
+          </h1>
+
+          <h2>
+            Insignias HanziTech
+          </h2>
+
+          <p>
+            Completa lecciones, mantén
+            tu racha y mejora tu precisión.
+          </p>
+        </div>
+
+        <div class="hero-medal">
+          <ion-icon
+            name="ribbon-outline"
+          ></ion-icon>
+        </div>
+      </section>
+
+      <section class="collection-progress">
+        <div>
+          <span>
+            Colección completada
+          </span>
+
+          <strong>
+            {{ unlockedCount }}
+            de
+            {{ badges.length }}
+          </strong>
+        </div>
+
+        <ion-progress-bar
+          [value]="totalProgress"
+        ></ion-progress-bar>
+      </section>
+
+      <section class="badges-grid">
+        @for (
+          badge of badges;
+          track badge.id
+        ) {
+          <article
+            class="badge-card"
+            [class.unlocked]="
+              isUnlocked(badge.id)
+            "
+            [attr.data-theme]="
+              badge.theme
+            "
+          >
+            <div class="badge-icon">
+              <ion-icon
+                [name]="badge.icon"
+              ></ion-icon>
+
+              @if (
+                isUnlocked(badge.id)
+              ) {
+                <span class="check-mark">
+                  <ion-icon
+                    name="checkmark-outline"
+                  ></ion-icon>
+                </span>
+              } @else {
+                <span class="lock-mark">
+                  <ion-icon
+                    name="lock-closed-outline"
+                  ></ion-icon>
+                </span>
+              }
+            </div>
+
+            <span class="chinese-name">
+              {{ badge.chineseName }}
+            </span>
+
+            <h3>
+              {{ badge.name }}
+            </h3>
+
+            <p>
+              {{ badge.description }}
+            </p>
+
+            <div class="badge-progress">
+              <div>
+                <span>
+                  {{
+                    getStatusText(badge)
+                  }}
+                </span>
+
+                <strong>
+                  {{
+                    isUnlocked(badge.id)
+                      ? '100%'
+                      : (
+                          getProgress(badge) *
+                          100
+                        ).toFixed(0) + '%'
+                  }}
+                </strong>
+              </div>
+
+              <ion-progress-bar
+                [value]="
+                  isUnlocked(badge.id)
+                    ? 1
+                    : getProgress(badge)
+                "
+              ></ion-progress-bar>
+            </div>
+          </article>
+        }
+      </section>
+    }
+
+  </main>
+</ion-content>

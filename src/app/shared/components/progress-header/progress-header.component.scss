@@ -1,0 +1,155 @@
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid #edf2f4;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #13b899, #087e76);
+  box-shadow: 0 8px 18px rgba(19, 184, 153, 0.24);
+}
+
+.brand-icon ion-icon {
+  font-size: 24px;
+}
+
+.brand-name {
+  display: block;
+  color: #15343e;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.brand small {
+  display: block;
+  margin-top: 2px;
+  color: #84969d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.statistics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 44px;
+  padding: 7px 9px;
+  border-radius: 12px;
+  color: #496069;
+  background: #f4f8f9;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.stat ion-icon {
+  font-size: 17px;
+}
+
+.lives ion-icon {
+  color: #ef5261;
+}
+
+.streak ion-icon {
+  color: #ff8a34;
+}
+
+.coins ion-icon {
+  color: #14a6cb;
+}
+
+.xp ion-icon {
+  color: #f1b72c;
+}
+
+.avatar-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+}
+
+.avatar-button img {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #c6ece5;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-button ion-icon {
+  color: #14a88f;
+  font-size: 34px;
+}
+
+@media (max-width: 760px) {
+  .progress-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .statistics {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .stat {
+    min-width: auto;
+  }
+}
+
+.lives {
+  min-width: 66px;
+}
+
+.life-information {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.life-information span {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.life-information small {
+  margin-top: 3px;
+  color: #b54655;
+  font-size: 8px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 430px) {
+  .life-information small {
+    display: none;
+  }
+
+  .lives {
+    min-width: auto;
+  }
+}

@@ -1,0 +1,159 @@
+.lesson-card {
+  margin: 0;
+  border: 1px solid #e2ecee;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow:
+    0 10px 24px
+    rgba(31, 65, 77, 0.07);
+}
+
+.lesson-card::part(native) {
+  border-radius: 22px;
+}
+
+.lesson-card ion-card-content {
+  display: grid;
+  grid-template-columns:
+    auto 1fr auto;
+  align-items: center;
+  gap: 15px;
+
+  padding: 18px;
+}
+
+.lesson-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+
+  color: #ffffff;
+  background:
+    linear-gradient(
+      135deg,
+      #18b99b,
+      #087f76
+    );
+
+  font-size: 18px;
+  font-weight: 950;
+}
+
+.lesson-number ion-icon {
+  font-size: 25px;
+}
+
+.lesson-label {
+  color: #8b9ba1;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.lesson-information h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 5px 0 6px;
+  color: #173842;
+  font-size: 20px;
+  font-weight: 950;
+}
+
+.lesson-information h3 small {
+  color: #4f6871;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.lesson-information p {
+  margin: 0;
+  color: #73868d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lesson-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 11px;
+}
+
+.lesson-metadata span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  color: #657a82;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.lesson-metadata ion-icon {
+  color: #14a88f;
+  font-size: 15px;
+}
+
+.open-icon {
+  color: #14a88f;
+  font-size: 24px;
+}
+
+.lesson-card.completed {
+  border-color: #b8e4d9;
+  background: #fbfffe;
+}
+
+.lesson-card.completed
+.lesson-number {
+  background:
+    linear-gradient(
+      135deg,
+      #35b872,
+      #16894c
+    );
+}
+
+.lesson-card.completed
+.lesson-label {
+  color: #218958;
+}
+
+.lesson-card.locked {
+  opacity: 0.62;
+  box-shadow: none;
+}
+
+.lesson-card.locked
+.lesson-number {
+  background: #a8b6ba;
+}
+
+.lesson-card.locked
+.open-icon {
+  color: #8fa0a6;
+}
+
+@media (max-width: 560px) {
+  .lesson-card ion-card-content {
+    grid-template-columns:
+      auto 1fr;
+  }
+
+  .open-icon {
+    display: none;
+  }
+
+  .lesson-information h3 {
+    font-size: 18px;
+  }
+}

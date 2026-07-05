@@ -1,0 +1,121 @@
+ion-content {
+  --background: #eef6f6;
+}
+
+.register-layout {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 35px 18px;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(20, 168, 143, 0.14),
+      transparent 30%
+    ),
+    #eef6f6;
+}
+
+.register-card {
+  width: min(100%, 520px);
+  padding: 36px;
+  border: 1px solid #dfeaec;
+  border-radius: 30px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(31, 65, 77, 0.11);
+}
+
+.back-button {
+  margin-bottom: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #6f8289;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.icon-container {
+  display: grid;
+  place-items: center;
+
+  width: 60px;
+  height: 60px;
+  border-radius: 19px;
+
+  color: #ffffff;
+  background: #14a88f;
+}
+
+.icon-container ion-icon {
+  font-size: 31px;
+}
+
+.chinese-title {
+  display: block;
+  margin-top: 18px;
+  color: #14a88f;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+h1 {
+  margin: 6px 0;
+  color: #173842;
+  font-size: 32px;
+  font-weight: 950;
+}
+
+.subtitle {
+  margin: 0 0 25px;
+  color: #809198;
+  line-height: 1.55;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #39525c;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.input-item {
+  --background: #f4f8f9;
+  --border-radius: 15px;
+  --padding-start: 15px;
+  --inner-padding-end: 12px;
+
+  min-height: 53px;
+  border: 1px solid transparent;
+}
+
+.input-item:focus-within {
+  border-color: #14a88f;
+}
+
+ion-note {
+  display: block;
+  margin: 6px 5px 0;
+  font-size: 12px;
+}
+
+.register-button {
+  --background: #14a88f;
+  --background-activated: #0d8877;
+  --border-radius: 15px;
+  --box-shadow: none;
+
+  min-height: 53px;
+  margin-top: 25px;
+  font-weight: 900;
+  text-transform: none;
+}
+
+@media (max-width: 550px) {
+  .register-card {
+    padding: 28px 20px;
+  }
+}

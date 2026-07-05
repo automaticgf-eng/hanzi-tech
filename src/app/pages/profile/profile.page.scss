@@ -1,0 +1,359 @@
+ion-content {
+  --background: #f4f8f9;
+}
+
+ion-toolbar {
+  --background: #ffffff;
+  --color: #173842;
+  border-bottom: 1px solid #e5edef;
+}
+
+.profile-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 18px 110px;
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 55vh;
+  color: #768990;
+  text-align: center;
+}
+
+.loading-container ion-spinner {
+  color: #14a88f;
+  transform: scale(1.3);
+}
+
+.loading-container > ion-icon {
+  color: #14a88f;
+  font-size: 72px;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  padding: 29px;
+  border-radius: 29px;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 255, 255, 0.24),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #13b899, #087e76);
+  box-shadow: 0 16px 35px rgba(8, 126, 118, 0.2);
+}
+
+.avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-wrapper img {
+  width: 105px;
+  height: 105px;
+  border: 4px solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: cover;
+}
+
+.avatar-wrapper button {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #0d8c7b;
+  border-radius: 50%;
+  color: #0d8c7b;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.avatar-wrapper button ion-icon {
+  font-size: 17px;
+}
+
+.chinese-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 900;
+}
+
+.hero-information h1 {
+  margin: 5px 0;
+  font-size: 31px;
+  font-weight: 950;
+}
+
+.hero-information > p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.hero-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.level-card,
+.progress-card,
+.information-card {
+  margin: 22px 0 0;
+  border: 1px solid #e3edef;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.level-card {
+  background: linear-gradient(135deg, #ffffff, #f1faf8);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.card-heading span {
+  color: #84969d;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.card-heading h2 {
+  margin: 5px 0 0;
+  color: #173842;
+  font-size: 20px;
+}
+
+.card-heading strong {
+  color: #14a88f;
+  font-size: 18px;
+}
+
+.level-card p {
+  margin: 11px 0 0;
+  color: #73868d;
+  font-size: 12px;
+}
+
+ion-progress-bar {
+  --background: #e4f0ef;
+  --progress-background: #14a88f;
+  height: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.statistics-grid article {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px 10px;
+  border: 1px solid #e3edef;
+  border-radius: 20px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.statistics-grid ion-icon {
+  color: #14a88f;
+  font-size: 27px;
+}
+
+.statistics-grid strong {
+  margin-top: 8px;
+  color: #173842;
+  font-size: 21px;
+}
+
+.statistics-grid span {
+  margin-top: 3px;
+  color: #84969d;
+  font-size: 11px;
+}
+
+.information-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.information-heading h2 {
+  margin: 0;
+  color: #173842;
+  font-size: 20px;
+}
+
+.information-heading ion-button {
+  --border-color: #14a88f;
+  --color: #0d8b79;
+  --border-radius: 12px;
+  font-weight: 800;
+  text-transform: none;
+}
+
+.information-card ion-list {
+  margin-top: 10px;
+  background: transparent;
+}
+
+.information-card ion-item {
+  --background: transparent;
+  --padding-start: 0;
+}
+
+.information-card ion-icon {
+  color: #14a88f;
+}
+
+.information-card small {
+  color: #89999f;
+  font-size: 11px;
+}
+
+.information-card p {
+  margin-top: 3px;
+  color: #29464f;
+  font-weight: 700;
+}
+
+.logout-button {
+  --border-radius: 16px;
+  min-height: 52px;
+  margin-top: 24px;
+  font-weight: 900;
+  text-transform: none;
+}
+
+.error-message {
+  padding: 12px;
+  border-radius: 12px;
+  color: #b3261e;
+  background: #ffe9e7;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .profile-hero {
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .avatar-wrapper img {
+    width: 79px;
+    height: 79px;
+  }
+
+  .hero-information h1 {
+    font-size: 23px;
+  }
+
+  .hero-information > p {
+    overflow-wrap: anywhere;
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .information-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+.badges-summary-card {
+  margin: 22px 0 0;
+  border: 1px solid #e3dcf5;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fbf9ff, #f4f0ff);
+  box-shadow: none;
+}
+
+.badges-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+.summary-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 57px;
+  height: 57px;
+  border-radius: 18px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #8968d5, #5b3cad);
+}
+
+.summary-icon ion-icon {
+  font-size: 29px;
+}
+
+.badges-summary span {
+  color: #7f6caf;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.badges-summary h2 {
+  margin: 4px 0;
+  color: #2e2544;
+  font-size: 19px;
+}
+
+.badges-summary p {
+  margin: 0;
+  color: #746d84;
+  font-size: 12px;
+}
+
+.badges-summary-card ion-button {
+  --border-color: #7352c7;
+  --color: #6243b5;
+  --border-radius: 14px;
+  min-height: 46px;
+  font-weight: 850;
+  text-transform: none;
+}

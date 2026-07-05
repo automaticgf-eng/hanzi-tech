@@ -1,0 +1,789 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-button
+        aria-label="Salir de los ejercicios"
+        (click)="exitAlertOpen = true"
+      >
+        <ion-icon
+          slot="icon-only"
+          name="close-outline"
+        ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>
+      Práctica
+    </ion-title>
+
+    <div
+      slot="end"
+      class="lives-indicator"
+    >
+      <ion-icon
+        name="heart-outline"
+      ></ion-icon>
+
+      <div class="toolbar-life-information">
+        <strong>
+          {{ sessionLives }}
+        </strong>
+
+        @if (nextLifeText) {
+          <small>
+            +1 en {{ nextLifeText }}
+          </small>
+        }
+      </div>
+    </div>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <main class="exercise-container">
+
+    @if (isLoading) {
+
+      <section class="state-container">
+        <ion-spinner
+          name="crescent"
+        ></ion-spinner>
+
+        <p>
+          Preparando ejercicios...
+        </p>
+      </section>
+
+    } @else if (errorMessage) {
+
+      <section class="state-container">
+        <ion-icon
+          name="information-circle-outline"
+        ></ion-icon>
+
+        <h2>
+          No se pudo iniciar
+        </h2>
+
+        <p>
+          {{ errorMessage }}
+        </p>
+
+        <ion-button
+          fill="outline"
+          (click)="backToLesson()"
+        >
+          Regresar
+        </ion-button>
+      </section>
+
+    } @else if (
+      sessionFinished &&
+      lessonContext;
+      as context
+    ) {
+
+      <section
+        class="result-card"
+        [class.failed]="
+          !completedSuccessfully
+        "
+      >
+
+        <div class="result-icon">
+          <ion-icon
+            [name]="
+              completedSuccessfully
+                ? 'trophy-outline'
+                : 'heart-outline'
+            "
+          ></ion-icon>
+        </div>
+
+        @if (completedSuccessfully) {
+          <span class="result-label">
+            Lección finalizada
+          </span>
+
+          <h1>
+            太好了！
+          </h1>
+
+          <h2>
+            ¡Excelente trabajo!
+          </h2>
+        } @else {
+          <span class="result-label">
+            Te quedaste sin vidas
+          </span>
+
+          <h1>
+            再试一次
+          </h1>
+
+          <h2>
+            Inténtalo nuevamente
+          </h2>
+        }
+
+        <p>
+          {{
+            completedSuccessfully
+              ? 'Tu progreso quedó guardado correctamente.'
+              : 'Tus respuestas quedaron registradas. Puedes esperar una vida gratuita o recuperar las cinco con monedas.'
+          }}
+        </p>
+
+        @if (
+          !completedSuccessfully &&
+          nextLifeText
+        ) {
+          <div class="automatic-life-box">
+            <ion-icon
+              name="time-outline"
+            ></ion-icon>
+
+            <div>
+              <span>
+                Próxima vida gratuita
+              </span>
+
+              <strong>
+                {{ nextLifeText }}
+              </strong>
+            </div>
+          </div>
+        }
+
+        <div class="result-score">
+
+          <div>
+            <strong>
+              {{ resultPercentage }}%
+            </strong>
+
+            <span>
+              Puntuación
+            </span>
+          </div>
+
+          <div>
+            <strong>
+              {{ correctAnswers }}
+              /
+              {{ totalExercises }}
+            </strong>
+
+            <span>
+              Correctas
+            </span>
+          </div>
+
+          <div>
+            <strong>
+              {{ sessionLives }}
+            </strong>
+
+            <span>
+              Vidas
+            </span>
+          </div>
+
+        </div>
+
+        @if (
+          attemptResult?.rewardGranted
+        ) {
+          <div class="reward-box">
+
+            <div>
+              <ion-icon
+                name="star-outline"
+              ></ion-icon>
+
+              <strong>
+                +{{
+                  attemptResult
+                    ?.xpAwarded
+                }}
+                XP
+              </strong>
+            </div>
+
+            <div>
+              <ion-icon
+                name="diamond-outline"
+              ></ion-icon>
+
+              <strong>
+                +{{
+                  attemptResult
+                    ?.coinsAwarded
+                }}
+              </strong>
+            </div>
+
+          </div>
+        } @else if (
+          completedSuccessfully
+        ) {
+          <div class="already-completed">
+            Esta lección ya había sido
+            completada. La puntuación
+            sí se actualizó, pero las
+            recompensas no se duplican.
+          </div>
+        }
+
+        <div class="result-actions">
+
+          @if (sessionLives > 0) {
+            <ion-button
+              expand="block"
+              (click)="retryLesson()"
+            >
+              <ion-icon
+                slot="start"
+                name="refresh-outline"
+              ></ion-icon>
+
+              Repetir lección
+            </ion-button>
+          } @else {
+            <ion-button
+              expand="block"
+              [disabled]="
+                userCoins <
+                  progressService
+                    .lifeRestoreCost ||
+                isProcessing
+              "
+              (click)="restoreLives()"
+            >
+              <ion-icon
+                slot="start"
+                name="heart-outline"
+              ></ion-icon>
+
+              Recuperar vidas por
+              {{
+                progressService
+                  .lifeRestoreCost
+              }}
+              monedas
+            </ion-button>
+          }
+
+          <ion-button
+            expand="block"
+            fill="outline"
+            (click)="backToLesson()"
+          >
+            Volver a la lección
+          </ion-button>
+
+        </div>
+
+        <p class="coin-balance">
+          Saldo actual:
+          {{ userCoins }}
+          monedas
+        </p>
+
+      </section>
+
+    } @else if (
+      sessionLives <= 0
+    ) {
+
+      <section class="no-lives-card">
+
+        <ion-icon
+          name="heart-outline"
+        ></ion-icon>
+
+        <span>
+          Sin vidas disponibles
+        </span>
+
+        <h1>
+          Recupera tus vidas
+        </h1>
+
+        <p>
+          Recibirás una vida gratuita
+          cada
+          {{
+            progressService
+              .lifeRecoveryMinutes
+          }}
+          minutos, incluso si cierras
+          la aplicación.
+        </p>
+
+        <div class="automatic-life-box highlighted">
+          <ion-icon
+            name="time-outline"
+          ></ion-icon>
+
+          <div>
+            <span>
+              Próxima vida gratuita
+            </span>
+
+            <strong>
+              {{ nextLifeText }}
+            </strong>
+          </div>
+        </div>
+
+        <div class="balance">
+          Tienes
+          <strong>
+            {{ userCoins }}
+          </strong>
+          monedas
+        </div>
+
+        <p class="instant-option">
+          También puedes recuperar las
+          cinco vidas inmediatamente por
+          {{
+            progressService
+              .lifeRestoreCost
+          }}
+          monedas.
+        </p>
+
+        <ion-button
+          expand="block"
+          [disabled]="
+            userCoins <
+              progressService
+                .lifeRestoreCost ||
+            isProcessing
+          "
+          (click)="restoreLives()"
+        >
+          @if (isProcessing) {
+            <ion-spinner
+              name="crescent"
+            ></ion-spinner>
+          } @else {
+            <ion-icon
+              slot="start"
+              name="diamond-outline"
+            ></ion-icon>
+
+            Recuperar vidas
+          }
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          (click)="backToLesson()"
+        >
+          Regresar
+        </ion-button>
+
+      </section>
+
+    } @else if (
+      currentExercise;
+      as exercise
+    ) {
+
+      <section class="exercise-progress">
+
+        <div>
+          <span>
+            Ejercicio
+            {{
+              currentExerciseIndex + 1
+            }}
+            de
+            {{ totalExercises }}
+          </span>
+
+          <strong>
+            {{
+              correctAnswers
+            }}
+            correctas
+          </strong>
+        </div>
+
+        <ion-progress-bar
+          [value]="exerciseProgress"
+        ></ion-progress-bar>
+
+      </section>
+
+      <section class="question-card">
+
+        <span class="instruction">
+          {{ exercise.instruction }}
+        </span>
+
+        <h1>
+          {{ exercise.question }}
+        </h1>
+
+        @switch (exercise.type) {
+
+          @case ('multiple-choice') {
+
+            <div class="option-list">
+
+              @for (
+                option of currentOptions;
+                track option
+              ) {
+                <button
+                  type="button"
+                  class="answer-option"
+                  [class.selected]="
+                    selectedAnswer === option
+                  "
+                  [class.correct-option]="
+                    answerState !==
+                      'unanswered' &&
+                    option ===
+                      exercise.correctAnswer
+                  "
+                  [class.wrong-option]="
+                    answerState ===
+                      'incorrect' &&
+                    selectedAnswer === option &&
+                    option !==
+                      exercise.correctAnswer
+                  "
+                  (click)="
+                    selectOption(option)
+                  "
+                >
+                  {{ option }}
+                </button>
+              }
+
+            </div>
+
+          }
+
+          @case ('select-hanzi') {
+
+            <div class="option-grid hanzi-grid">
+
+              @for (
+                option of currentOptions;
+                track option
+              ) {
+                <button
+                  type="button"
+                  class="answer-option hanzi-option"
+                  [class.selected]="
+                    selectedAnswer === option
+                  "
+                  [class.correct-option]="
+                    answerState !==
+                      'unanswered' &&
+                    option ===
+                      exercise.correctAnswer
+                  "
+                  [class.wrong-option]="
+                    answerState ===
+                      'incorrect' &&
+                    selectedAnswer === option &&
+                    option !==
+                      exercise.correctAnswer
+                  "
+                  (click)="
+                    selectOption(option)
+                  "
+                >
+                  {{ option }}
+                </button>
+              }
+
+            </div>
+
+          }
+
+          @case ('listen-choice') {
+
+            <button
+              type="button"
+              class="audio-question"
+              [disabled]="audioPlaying"
+              (click)="
+                playExerciseAudio()
+              "
+            >
+              @if (audioPlaying) {
+                <ion-spinner
+                  name="crescent"
+                ></ion-spinner>
+              } @else {
+                <ion-icon
+                  name="volume-high-outline"
+                ></ion-icon>
+              }
+
+              <span>
+                Escuchar pronunciación
+              </span>
+            </button>
+
+            <div class="option-grid hanzi-grid">
+
+              @for (
+                option of currentOptions;
+                track option
+              ) {
+                <button
+                  type="button"
+                  class="answer-option hanzi-option"
+                  [class.selected]="
+                    selectedAnswer === option
+                  "
+                  [class.correct-option]="
+                    answerState !==
+                      'unanswered' &&
+                    option ===
+                      exercise.correctAnswer
+                  "
+                  [class.wrong-option]="
+                    answerState ===
+                      'incorrect' &&
+                    selectedAnswer === option &&
+                    option !==
+                      exercise.correctAnswer
+                  "
+                  (click)="
+                    selectOption(option)
+                  "
+                >
+                  {{ option }}
+                </button>
+              }
+
+            </div>
+
+          }
+
+          @case ('order-words') {
+
+            <div class="sentence-builder">
+
+              <div class="answer-zone">
+                @if (
+                  orderedTokens.length === 0
+                ) {
+                  <span>
+                    Selecciona las palabras
+                    en el orden correcto
+                  </span>
+                }
+
+                @for (
+                  token of orderedTokens;
+                  track $index
+                ) {
+                  <button
+                    type="button"
+                    class="word-token selected-token"
+                    (click)="
+                      removeOrderedToken(
+                        $index
+                      )
+                    "
+                  >
+                    {{ token }}
+                  </button>
+                }
+              </div>
+
+              <div class="token-bank">
+                @for (
+                  token of availableTokens;
+                  track $index
+                ) {
+                  <button
+                    type="button"
+                    class="word-token"
+                    (click)="
+                      selectToken($index)
+                    "
+                  >
+                    {{ token }}
+                  </button>
+                }
+              </div>
+
+            </div>
+
+          }
+
+          @case ('translate') {
+
+            <div class="translation-box">
+              <ion-textarea
+                [(ngModel)]="
+                  translationAnswer
+                "
+                [disabled]="
+                  answerState !==
+                    'unanswered'
+                "
+                [autoGrow]="true"
+                rows="3"
+                placeholder="Escribe tu traducción al español"
+              ></ion-textarea>
+            </div>
+
+          }
+
+        }
+
+      </section>
+
+      @if (
+        answerState !== 'unanswered'
+      ) {
+
+        <section
+          class="feedback-panel"
+          [class.correct]="
+            answerState === 'correct'
+          "
+          [class.incorrect]="
+            answerState === 'incorrect'
+          "
+        >
+
+          <div class="feedback-icon">
+            <ion-icon
+              [name]="
+                answerState === 'correct'
+                  ? 'checkmark-circle-outline'
+                  : 'close-circle-outline'
+              "
+            ></ion-icon>
+          </div>
+
+          <div class="feedback-content">
+
+            <h2>
+              {{
+                answerState === 'correct'
+                  ? '¡Respuesta correcta!'
+                  : 'Respuesta incorrecta'
+              }}
+            </h2>
+
+            @if (
+              answerState ===
+              'incorrect'
+            ) {
+              <p class="correct-answer">
+                Respuesta correcta:
+                <strong>
+                  {{
+                    exercise.correctAnswer
+                  }}
+                </strong>
+              </p>
+            }
+
+            <p>
+              {{ exercise.explanation }}
+            </p>
+
+          </div>
+
+        </section>
+
+      }
+
+      <footer class="exercise-footer">
+
+        @if (
+          answerState === 'unanswered'
+        ) {
+
+          <ion-button
+            expand="block"
+            [disabled]="
+              !canCheckAnswer
+            "
+            (click)="checkAnswer()"
+          >
+            @if (isProcessing) {
+              <ion-spinner
+                name="crescent"
+              ></ion-spinner>
+            } @else {
+              Comprobar respuesta
+            }
+          </ion-button>
+
+        } @else {
+
+          <ion-button
+            expand="block"
+            [disabled]="isProcessing"
+            (click)="
+              continueAfterFeedback()
+            "
+          >
+            @if (isProcessing) {
+              <ion-spinner
+                name="crescent"
+              ></ion-spinner>
+            } @else {
+              {{
+                sessionLives <= 0 ||
+                currentExerciseIndex >=
+                  totalExercises - 1
+                  ? 'Ver resultado'
+                  : 'Continuar'
+              }}
+
+              <ion-icon
+                slot="end"
+                name="arrow-forward-outline"
+              ></ion-icon>
+            }
+          </ion-button>
+
+        }
+
+      </footer>
+
+    }
+
+  </main>
+
+  <ion-alert
+    [isOpen]="exitAlertOpen"
+    header="¿Salir de la práctica?"
+    message="El intento actual no se guardará hasta llegar a la pantalla de resultados."
+    [buttons]="exitAlertButtons"
+    (didDismiss)="
+      exitAlertOpen = false
+    "
+  ></ion-alert>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    [message]="toastMessage"
+    [duration]="3500"
+    position="top"
+    (didDismiss)="toastOpen = false"
+  ></ion-toast>
+
+</ion-content>

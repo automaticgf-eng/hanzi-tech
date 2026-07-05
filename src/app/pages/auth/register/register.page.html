@@ -1,0 +1,185 @@
+<ion-content [fullscreen]="true">
+
+  <main class="register-layout">
+
+    <section class="register-card">
+
+      <button
+        type="button"
+        class="back-button"
+        [disabled]="isLoading"
+        (click)="goBack()"
+      >
+        ← Volver
+      </button>
+
+      <div class="icon-container">
+        <ion-icon
+          name="person-add-outline"
+        ></ion-icon>
+      </div>
+
+      <span class="chinese-title">
+        创建账户
+      </span>
+
+      <h1>
+        Crea tu cuenta
+      </h1>
+
+      <p class="subtitle">
+        Comienza tu ruta de aprendizaje
+        de chino aplicado a informática.
+      </p>
+
+      <form
+        [formGroup]="registerForm"
+        (ngSubmit)="submit()"
+      >
+
+        <label>
+          Nombre completo
+        </label>
+
+        <ion-item
+          lines="none"
+          class="input-item"
+        >
+          <ion-input
+            type="text"
+            autocomplete="name"
+            placeholder="Tu nombre"
+            formControlName="name"
+            [disabled]="isLoading"
+          ></ion-input>
+        </ion-item>
+
+        @if (
+          registerForm.controls.name.touched &&
+          registerForm.controls.name.invalid
+        ) {
+          <ion-note color="danger">
+            El nombre debe tener entre
+            3 y 60 caracteres.
+          </ion-note>
+        }
+
+        <label>
+          Correo electrónico
+        </label>
+
+        <ion-item
+          lines="none"
+          class="input-item"
+        >
+          <ion-input
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="estudiante@correo.com"
+            formControlName="email"
+            [disabled]="isLoading"
+          ></ion-input>
+        </ion-item>
+
+        @if (
+          registerForm.controls.email.touched &&
+          registerForm.controls.email.invalid
+        ) {
+          <ion-note color="danger">
+            Ingresa un correo electrónico válido.
+          </ion-note>
+        }
+
+        <label>
+          Contraseña
+        </label>
+
+        <ion-item
+          lines="none"
+          class="input-item"
+        >
+          <ion-input
+            type="password"
+            autocomplete="new-password"
+            placeholder="Mínimo 6 caracteres"
+            formControlName="password"
+            [disabled]="isLoading"
+          ></ion-input>
+        </ion-item>
+
+        @if (
+          registerForm.controls.password.touched &&
+          registerForm.controls.password.invalid
+        ) {
+          <ion-note color="danger">
+            La contraseña debe tener
+            al menos 6 caracteres.
+          </ion-note>
+        }
+
+        <label>
+          Confirmar contraseña
+        </label>
+
+        <ion-item
+          lines="none"
+          class="input-item"
+        >
+          <ion-input
+            type="password"
+            autocomplete="new-password"
+            placeholder="Repite la contraseña"
+            formControlName="confirmPassword"
+            [disabled]="isLoading"
+          ></ion-input>
+        </ion-item>
+
+        @if (
+          registerForm.controls.confirmPassword.touched &&
+          registerForm.controls.confirmPassword.invalid
+        ) {
+          <ion-note color="danger">
+            Debes confirmar la contraseña.
+          </ion-note>
+        }
+
+        @if (passwordMismatch) {
+          <ion-note color="danger">
+            Las contraseñas no coinciden.
+          </ion-note>
+        }
+
+        @if (errorMessage) {
+          <ion-note color="danger">
+            {{ errorMessage }}
+          </ion-note>
+        }
+
+        <ion-button
+          type="submit"
+          expand="block"
+          class="register-button"
+          [disabled]="isLoading"
+        >
+          @if (isLoading) {
+            <ion-spinner
+              name="crescent"
+            ></ion-spinner>
+          } @else {
+            <ion-icon
+              slot="start"
+              name="person-add-outline"
+            ></ion-icon>
+
+            Crear cuenta
+          }
+        </ion-button>
+
+      </form>
+
+    </section>
+
+  </main>
+
+</ion-content>

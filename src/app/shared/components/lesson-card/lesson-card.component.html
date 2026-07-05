@@ -1,0 +1,88 @@
+<ion-card
+  class="lesson-card"
+  [class.locked]="locked"
+  [class.completed]="completed"
+  [button]="!locked"
+  (click)="selectLesson()"
+>
+  <ion-card-content>
+
+    <div class="lesson-number">
+      @if (completed) {
+        <ion-icon
+          name="checkmark-circle-outline"
+        ></ion-icon>
+      } @else if (locked) {
+        <ion-icon
+          name="lock-closed-outline"
+        ></ion-icon>
+      } @else {
+        {{ lesson.order }}
+      }
+    </div>
+
+    <div class="lesson-information">
+
+      <span class="lesson-label">
+        @if (completed) {
+          Completada ·
+          {{ bestScore }}%
+        } @else {
+          Lección {{ lesson.order }}
+        }
+      </span>
+
+      <h3>
+        {{ lesson.chineseTitle }}
+        <small>
+          {{ lesson.title }}
+        </small>
+      </h3>
+
+      <p>
+        {{ lesson.description }}
+      </p>
+
+      <div class="lesson-metadata">
+
+        <span>
+          <ion-icon
+            name="time-outline"
+          ></ion-icon>
+
+          {{ lesson.estimatedMinutes }}
+          min
+        </span>
+
+        <span>
+          <ion-icon
+            name="star-outline"
+          ></ion-icon>
+
+          +{{ lesson.xpReward }}
+          XP
+        </span>
+
+        <span>
+          <ion-icon
+            name="diamond-outline"
+          ></ion-icon>
+
+          +{{ lesson.coinReward }}
+        </span>
+
+      </div>
+
+    </div>
+
+    <ion-icon
+      class="open-icon"
+      [name]="
+        locked
+          ? 'lock-closed-outline'
+          : 'chevron-forward-outline'
+      "
+    ></ion-icon>
+
+  </ion-card-content>
+</ion-card>

@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button
+        aria-label="Volver al perfil"
+        (click)="goBack()"
+      >
+        <ion-icon
+          slot="icon-only"
+          name="arrow-back-outline"
+        ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Elegir avatar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="avatar-container">
+
+    @if (isLoading) {
+      <section class="loading-state">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Cargando avatares...</p>
+      </section>
+    } @else {
+      <section class="avatar-introduction">
+        <div class="introduction-icon">
+          <ion-icon name="camera-outline"></ion-icon>
+        </div>
+
+        <div>
+          <span>Personaliza tu perfil</span>
+          <h1>Selecciona tu avatar</h1>
+          <p>
+            Se mostrará en tu perfil,
+            en el inicio, perfil e insignias.
+          </p>
+        </div>
+      </section>
+
+      <section class="avatar-grid">
+        @for (avatar of avatars; track avatar.id) {
+          <button
+            type="button"
+            class="avatar-option"
+            [class.selected]="selectedAvatarId === avatar.id"
+            (click)="selectAvatar(avatar.id)"
+          >
+            <div class="avatar-image">
+              <img
+                [src]="avatar.imageUrl"
+                [alt]="avatar.name"
+              >
+
+              @if (selectedAvatarId === avatar.id) {
+                <span class="selected-mark">
+                  <ion-icon name="checkmark-outline"></ion-icon>
+                </span>
+              }
+            </div>
+
+            <strong>{{ avatar.name }}</strong>
+          </button>
+        }
+      </section>
+
+      <footer class="save-section">
+        <ion-button
+          expand="block"
+          [disabled]="!hasChanges || isSaving"
+          (click)="saveAvatar()"
+        >
+          @if (isSaving) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            <ion-icon
+              slot="start"
+              name="save-outline"
+            ></ion-icon>
+
+            Guardar avatar
+          }
+        </ion-button>
+      </footer>
+    }
+
+  </main>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    [message]="toastMessage"
+    [duration]="1800"
+    position="top"
+    (didDismiss)="toastOpen = false"
+  ></ion-toast>
+</ion-content>

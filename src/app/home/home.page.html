@@ -1,20 +1,249 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <app-progress-header
+    [lives]="lives"
+    [nextLifeText]="nextLifeText"
+    [coins]="coins"
+    [xp]="xp"
+    [streak]="streak"
+    [avatarUrl]="avatarUrl"
+    (profileClick)="openProfile()"
+  ></app-progress-header>
+
+  <main class="home-container">
+
+    <section class="welcome-section">
+
+      <div>
+
+        <ion-chip>
+          <ion-icon
+            name="flame-outline"
+          ></ion-icon>
+
+          <ion-label>
+            Racha de {{ streak }} días
+          </ion-label>
+        </ion-chip>
+
+        <h1>
+          你好，{{ userName }}！
+        </h1>
+
+        <p class="translation">
+          ¡Hola, {{ userName }}!
+        </p>
+
+        <p class="description">
+          Continúa aprendiendo chino
+          con situaciones de hardware,
+          sistemas, redes, programación,
+          bases de datos y soporte.
+        </p>
+
+      </div>
+
+      <div class="welcome-symbol">
+        程
+      </div>
+
+    </section>
+
+    <section class="daily-goal">
+
+      <div class="goal-header">
+
+        <div>
+          <span class="eyebrow">
+            Objetivo diario
+          </span>
+
+          <h2>
+            {{ dailyXp }} XP de
+            {{ dailyGoal }} XP
+          </h2>
+        </div>
+
+        <strong>
+          {{ dailyPercentage }}%
+        </strong>
+
+      </div>
+
+      <ion-progress-bar
+        [value]="dailyProgress"
+      ></ion-progress-bar>
+
+    </section>
+
+    <section class="continue-section">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">
+            {{
+              courseCompleted
+                ? 'Ruta completada'
+                : 'Siguiente lección'
+            }}
+          </span>
+
+          <h2>
+            Chino para informática
+          </h2>
+        </div>
+
+        <ion-icon
+          [name]="
+            courseCompleted
+              ? 'trophy-outline'
+              : 'school-outline'
+          "
+        ></ion-icon>
+
+      </div>
+
+      <ion-card class="lesson-card">
+
+        <ion-card-content>
+
+          <div class="lesson-top">
+
+            <div class="lesson-number">
+              @if (courseCompleted) {
+                <ion-icon
+                  name="checkmark-circle-outline"
+                ></ion-icon>
+              } @else {
+                {{ nextLessonNumber }}
+              }
+            </div>
+
+            <div class="lesson-info">
+
+              <span>
+                {{ nextLessonChineseTitle }}
+              </span>
+
+              <h3>
+                {{ nextLessonTitle }}
+              </h3>
+
+              <p>
+                {{
+                  courseCompleted
+                    ? 'Has completado todas las lecciones. Puedes volver a practicar para mejorar tus puntuaciones.'
+                    : 'Continúa con teoría, vocabulario, pronunciación y ejercicios interactivos.'
+                }}
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="lesson-progress">
+
+            <span>
+              Lecciones completadas
+            </span>
+
+            <strong>
+              {{ completedCourseLessons }}
+              de
+              {{ totalCourseLessons }}
+            </strong>
+
+          </div>
+
+          <ion-progress-bar
+            [value]="courseProgress"
+          ></ion-progress-bar>
+
+          <ion-button
+            expand="block"
+            class="continue-button"
+            (click)="continueLearning()"
+          >
+            <ion-icon
+              slot="start"
+              [name]="
+                courseCompleted
+                  ? 'refresh-outline'
+                  : 'play-circle-outline'
+              "
+            ></ion-icon>
+
+            {{
+              courseCompleted
+                ? 'Repasar el curso'
+                : 'Continuar aprendiendo'
+            }}
+
+            <ion-icon
+              slot="end"
+              name="chevron-forward-outline"
+            ></ion-icon>
+          </ion-button>
+
+        </ion-card-content>
+
+      </ion-card>
+
+    </section>
+
+    <section class="summary-grid">
+
+      <article class="summary-card">
+
+        <ion-icon
+          name="volume-high-outline"
+        ></ion-icon>
+
+        <strong>
+          {{ wordsLearned }}
+        </strong>
+
+        <span>
+          Palabras aprendidas
+        </span>
+
+      </article>
+
+      <article class="summary-card">
+
+        <ion-icon
+          name="checkmark-circle-outline"
+        ></ion-icon>
+
+        <strong>
+          {{ accuracy }}%
+        </strong>
+
+        <span>
+          Precisión
+        </span>
+
+      </article>
+
+      <article class="summary-card">
+
+        <ion-icon
+          name="book-outline"
+        ></ion-icon>
+
+        <strong>
+          {{ completedLessons }}
+        </strong>
+
+        <span>
+          Lecciones completadas
+        </span>
+
+      </article>
+
+    </section>
+
+  </main>
+
 </ion-content>

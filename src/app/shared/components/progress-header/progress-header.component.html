@@ -1,0 +1,74 @@
+<header class="progress-header">
+  <div class="brand">
+    <div class="brand-icon">
+      <ion-icon name="code-slash-outline"></ion-icon>
+    </div>
+
+    <div>
+      <span class="brand-name">HanziTech</span>
+      <small>Chino para informática</small>
+    </div>
+  </div>
+
+  <div class="statistics">
+    <div
+      class="stat lives"
+      [attr.title]="
+        nextLifeText
+          ? 'Próxima vida en ' +
+            nextLifeText
+          : 'Vidas completas'
+      "
+    >
+      <ion-icon
+        name="heart-outline"
+      ></ion-icon>
+
+      <div class="life-information">
+        <span>
+          {{ lives }}
+        </span>
+
+        @if (nextLifeText) {
+          <small>
+            +1 en {{ nextLifeText }}
+          </small>
+        }
+      </div>
+    </div>
+
+    <div class="stat streak">
+      <ion-icon name="flame-outline"></ion-icon>
+      <span>{{ streak }}</span>
+    </div>
+
+    <div class="stat coins">
+      <ion-icon name="diamond-outline"></ion-icon>
+      <span>{{ coins }}</span>
+    </div>
+
+    <div class="stat xp">
+      <ion-icon name="star-outline"></ion-icon>
+      <span>{{ xp }}</span>
+    </div>
+
+    <ion-button
+      class="avatar-button"
+      fill="clear"
+      aria-label="Abrir perfil"
+      (click)="openProfile()"
+    >
+      @if (avatarUrl) {
+        <img
+          [src]="avatarUrl"
+          alt="Avatar del estudiante"
+        >
+      } @else {
+        <ion-icon
+          slot="icon-only"
+          name="person-circle-outline"
+        ></ion-icon>
+      }
+    </ion-button>
+  </div>
+</header>

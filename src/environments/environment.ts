@@ -3,7 +3,16 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  firebaseConfig: {
+    apiKey: "AIzaSyD7S7Yswf0kjjtZCrA7VFcZp3-hc-loblY",
+    authDomain: "hanzitech-a25c1.firebaseapp.com",
+    databaseURL: "https://hanzitech-a25c1-default-rtdb.firebaseio.com",
+    projectId: "hanzitech-a25c1",
+    storageBucket: "hanzitech-a25c1.firebasestorage.app",
+    messagingSenderId: "603602723491",
+    appId: "1:603602723491:web:cd6c0de320dd0c0e02d516"
+  }
 };
 
 /*

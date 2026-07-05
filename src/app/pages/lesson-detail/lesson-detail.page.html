@@ -1,0 +1,422 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-button
+        aria-label="Volver a aprender"
+        (click)="goBack()"
+      >
+        <ion-icon
+          slot="icon-only"
+          name="arrow-back-outline"
+        ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>
+      Contenido de la lección
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <main class="lesson-container">
+
+    @if (isLoading) {
+
+      <section class="state-container">
+        <ion-spinner
+          name="crescent"
+        ></ion-spinner>
+
+        <p>
+          Cargando lección...
+        </p>
+      </section>
+
+    } @else if (errorMessage) {
+
+      <section class="state-container error">
+        <ion-icon
+          name="information-circle-outline"
+        ></ion-icon>
+
+        <h2>
+          Lección no disponible
+        </h2>
+
+        <p>
+          {{ errorMessage }}
+        </p>
+
+        <ion-button
+          fill="outline"
+          (click)="goBack()"
+        >
+          Regresar a cursos
+        </ion-button>
+      </section>
+
+    } @else if (
+      lessonContext;
+      as context
+    ) {
+
+      <section class="lesson-hero">
+
+        <div class="hero-information">
+
+          <span>
+            Unidad {{ context.unit.order }}
+            · Lección
+            {{ context.lesson.order }}
+          </span>
+
+          <h1>
+            {{ context.lesson.chineseTitle }}
+          </h1>
+
+          <h2>
+            {{ context.lesson.pinyin }}
+          </h2>
+
+          <h3>
+            {{ context.lesson.title }}
+          </h3>
+
+          <p>
+            {{ context.lesson.description }}
+          </p>
+
+          <div class="hero-metadata">
+
+            <ion-chip>
+              <ion-icon
+                name="time-outline"
+              ></ion-icon>
+
+              <ion-label>
+                {{
+                  context.lesson
+                    .estimatedMinutes
+                }}
+                minutos
+              </ion-label>
+            </ion-chip>
+
+            <ion-chip>
+              <ion-icon
+                name="star-outline"
+              ></ion-icon>
+
+              <ion-label>
+                +
+                {{
+                  context.lesson
+                    .xpReward
+                }}
+                XP
+              </ion-label>
+            </ion-chip>
+
+            <ion-chip>
+              <ion-icon
+                name="diamond-outline"
+              ></ion-icon>
+
+              <ion-label>
+                +
+                {{
+                  context.lesson
+                    .coinReward
+                }}
+                monedas
+              </ion-label>
+            </ion-chip>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="hero-audio"
+          aria-label="Escuchar título en chino"
+          (click)="
+            playText(
+              context.lesson.chineseTitle
+            )
+          "
+        >
+          <ion-icon
+            name="volume-high-outline"
+          ></ion-icon>
+
+          Escuchar
+        </button>
+
+      </section>
+
+      <section class="content-section">
+
+        <div class="section-heading">
+          <div class="section-icon">
+            <ion-icon
+              name="bulb-outline"
+            ></ion-icon>
+          </div>
+
+          <div>
+            <span>
+              Comprende antes de practicar
+            </span>
+
+            <h2>
+              Teoría de la lección
+            </h2>
+          </div>
+        </div>
+
+        <div class="theory-list">
+
+          @for (
+            section of
+              context.lesson.theory;
+            track section.id
+          ) {
+
+            <ion-card class="theory-card">
+              <ion-card-content>
+
+                <span class="theory-order">
+                  {{ section.order }}
+                </span>
+
+                <h3>
+                  {{ section.title }}
+                </h3>
+
+                <p>
+                  {{ section.content }}
+                </p>
+
+                <div class="example-box">
+
+                  <div>
+                    <strong>
+                      {{
+                        section
+                          .exampleChinese
+                      }}
+                    </strong>
+
+                    <span>
+                      {{
+                        section
+                          .examplePinyin
+                      }}
+                    </span>
+
+                    <small>
+                      {{
+                        section
+                          .exampleSpanish
+                      }}
+                    </small>
+                  </div>
+
+                  <ion-button
+                    fill="clear"
+                    aria-label="Escuchar ejemplo"
+                    (click)="
+                      playText(
+                        section
+                          .exampleChinese
+                      )
+                    "
+                  >
+                    <ion-icon
+                      slot="icon-only"
+                      name="volume-high-outline"
+                    ></ion-icon>
+                  </ion-button>
+
+                </div>
+
+              </ion-card-content>
+            </ion-card>
+
+          }
+
+        </div>
+
+      </section>
+
+      <section class="content-section">
+
+        <div class="section-heading">
+          <div class="section-icon">
+            <ion-icon
+              name="reader-outline"
+            ></ion-icon>
+          </div>
+
+          <div>
+            <span>
+              Hanzi, pinyin y significado
+            </span>
+
+            <h2>
+              Vocabulario informático
+            </h2>
+          </div>
+        </div>
+
+        <div class="vocabulary-grid">
+
+          @for (
+            word of
+              context.lesson.vocabulary;
+            track word.id
+          ) {
+
+            <article class="word-card">
+
+              <span class="word-category">
+                {{ word.category }}
+              </span>
+
+              <div class="word-main">
+                <strong>
+                  {{ word.hanzi }}
+                </strong>
+
+                <span>
+                  {{ word.pinyin }}
+                </span>
+
+                <h3>
+                  {{ word.translation }}
+                </h3>
+              </div>
+
+              <div class="audio-actions">
+
+                <ion-button
+                  fill="outline"
+                  size="small"
+                  [disabled]="
+                    speakingKey ===
+                    word.hanzi + '-normal'
+                  "
+                  (click)="
+                    playText(
+                      word.hanzi
+                    )
+                  "
+                >
+                  <ion-icon
+                    slot="start"
+                    name="volume-high-outline"
+                  ></ion-icon>
+
+                  Normal
+                </ion-button>
+
+                <ion-button
+                  fill="clear"
+                  size="small"
+                  [disabled]="
+                    speakingKey ===
+                    word.hanzi + '-slow'
+                  "
+                  (click)="
+                    playText(
+                      word.hanzi,
+                      true
+                    )
+                  "
+                >
+                  <ion-icon
+                    slot="start"
+                    name="volume-low-outline"
+                  ></ion-icon>
+
+                  Lento
+                </ion-button>
+
+              </div>
+
+              <div class="word-example">
+
+                <strong>
+                  {{ word.exampleChinese }}
+                </strong>
+
+                <span>
+                  {{ word.examplePinyin }}
+                </span>
+
+                <small>
+                  {{ word.exampleSpanish }}
+                </small>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      </section>
+
+      <section class="exercise-section">
+
+        <div>
+          <span>
+            Práctica disponible
+          </span>
+
+          <h2>
+            {{
+              context.lesson.exercises.length
+            }}
+            ejercicios interactivos
+          </h2>
+
+          <p>
+            Responde, conserva tus vidas
+            y gana experiencia y monedas.
+          </p>
+        </div>
+
+        <ion-button
+          class="exercise-button"
+          (click)="startExercises()"
+        >
+          <ion-icon
+            slot="start"
+            name="play-outline"
+          ></ion-icon>
+
+          Comenzar ejercicios
+        </ion-button>
+
+      </section>
+
+    }
+
+  </main>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    [message]="toastMessage"
+    [duration]="3500"
+    position="top"
+    (didDismiss)="toastOpen = false"
+  ></ion-toast>
+
+</ion-content>
